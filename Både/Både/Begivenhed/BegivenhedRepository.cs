@@ -9,7 +9,7 @@ public class BegivenhedRepository : IBegivenhedRepository
 
     public void Tilføj(Begivenhed b)
     {
-        LavID();
+        b.begivenhed_ID = LavID();
         tjekID(b.begivenhed_ID);
 
         begivenheder.Add(b);

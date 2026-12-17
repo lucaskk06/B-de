@@ -5,19 +5,20 @@ using System.Text;
 
 public class BegivenhederBookingService
 {
-    
-    public List<Begivenhed> begivenhederListe = new();
+
+    private readonly BegivenhedRepository repo = new BegivenhedRepository();
     public List<BegivenhedBooking> bookings = new();
 
     public void tilføjBegivenhed(Begivenhed nyBegivenhed)
     {
-        begivenhederListe.Add(nyBegivenhed);
+        repo.Tilføj(nyBegivenhed);
     }
 
 
     public bool tilmeldning(Medlem medlem, int begivenhedID)
     {
         var begivenhed = GetByID(begivenhedID);
+
         if (medlem == null || begivenhed == null)
         {
             return false;
@@ -26,7 +27,8 @@ public class BegivenhederBookingService
         bookings.Add(new BegivenhedBooking
         {
             medlem_navn = medlem.Navn,
-            begivenheder = GetByID(begivenhedID)
+            medlem = medlem,
+            begivenheder = begivenhed
         });
 
         return true;
@@ -34,7 +36,8 @@ public class BegivenhederBookingService
 
     public Begivenhed GetByID(int id)
     {
-        return begivenhederListe.FirstOrDefault(begivenhed => begivenhed.begivenhed_ID == id);
+        return repo.Visning()
+            .FirstOrDefault(b => b.begivenhed_ID == id);
     }
 
     public List<Medlem> FindBegivenhedsDeltager(int begivenhedsID)

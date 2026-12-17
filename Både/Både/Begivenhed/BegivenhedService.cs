@@ -19,7 +19,6 @@ public class BegivenhedService
     public void OpretBegivenhed(string navn, DateTime dato, string lokation, string beskrivelse)
     {
         Begivenhed b = new Begivenhed();
-        repo.LavID();
         b.BegivenhedNavn = navn;
         b.Begivenhed_dato = dato;
         b.Lokation = lokation;
