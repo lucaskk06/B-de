@@ -3,8 +3,9 @@ using System.Collections.Generic;
 using System.Text;
 
 
-internal class BegivenhederBookingService
+public class BegivenhederBookingService
 {
+    
     public List<Begivenhed> begivenhederListe = new();
     public List<BegivenhedBooking> bookings = new();
 
@@ -13,27 +14,46 @@ internal class BegivenhederBookingService
         begivenhederListe.Add(nyBegivenhed);
     }
 
-    public void VisBegivenhed()
-    {
-        foreach (var b in begivenhederListe)
-        {
-            Console.WriteLine($"ID: {b.BegivenhedNavn}, Dato: {b.Begivenhed_dato}, Beskrivelse: {b.Beskrivelse}");
-        }
-    }
 
-    public void tilmeldning(string deltagernavn, int begivenhedID)
+    public bool tilmeldning(Medlem medlem, int begivenhedID)
     {
+        var begivenhed = GetByID(begivenhedID);
+        if (medlem == null || begivenhed == null)
+        {
+            return false;
+        }
+
         bookings.Add(new BegivenhedBooking
         {
-            medlem_navn = deltagernavn,
+            medlem_navn = medlem.Navn,
             begivenheder = GetByID(begivenhedID)
         });
-        Console.WriteLine("Tilmeldning successful");
+
+        return true;
     }
 
     public Begivenhed GetByID(int id)
     {
         return begivenhederListe.FirstOrDefault(begivenhed => begivenhed.begivenhed_ID == id);
+    }
+
+    public List<Medlem> FindBegivenhedsDeltager(int begivenhedsID)
+    {
+        return bookings
+            .Where(b => b.begivenheder.begivenhed_ID == begivenhedsID)
+            .Select(b => b.medlem)
+            .ToList();
+    }
+
+    public void visDeltagere(int begivenhedID)
+    {
+        var deltagere = FindBegivenhedsDeltager(begivenhedID);
+        Console.WriteLine(deltagere.Count());
+
+        foreach (var deltager in deltagere)
+        {
+            Console.WriteLine(deltager.Navn);
+        }
     }
 
 }

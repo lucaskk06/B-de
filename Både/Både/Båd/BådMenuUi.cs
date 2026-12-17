@@ -62,7 +62,7 @@ class BådMenuUI
                         break;
                     case "6":
                         BegivenhedUI begivenhedUI = new BegivenhedUI();
-                        begivenhedUI.StartProgram();
+                        begivenhedUI.StartBegivenhedManager();
                         break;
                     case "7":
                         return true; // tilbage til loginsiden
